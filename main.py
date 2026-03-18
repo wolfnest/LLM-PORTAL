@@ -53,7 +53,8 @@ class ChatCompletionResponse(BaseModel):
 @app.post("/v1/chat/completions", response_model=ChatCompletionResponse)
 async def chat_completions(request: ChatCompletionRequest):
     model = request.model or DEFAULT_MODEL
-    messages = [{"role": m.role, "content": m.content} for m in request.messages]
+    messages = [{"role": m.role, "content": m.content}
+                for m in request.messages]
 
     payload = {
         "model": model,
@@ -94,11 +95,12 @@ async def chat_completions(request: ChatCompletionRequest):
         usage=Usage(
             prompt_tokens=data.get("prompt_eval_count", 0),
             completion_tokens=data.get("eval_count", 0),
-            total_tokens=data.get("prompt_eval_count", 0) + data.get("eval_count", 0),
+            total_tokens=data.get("prompt_eval_count", 0) +
+            data.get("eval_count", 0),
         ),
     )
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8456, reload=True)
